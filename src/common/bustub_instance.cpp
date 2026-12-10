@@ -1,3 +1,4 @@
+#include <cassert>
 #include <optional>
 #include <shared_mutex>
 #include <string>
@@ -36,6 +37,18 @@
 #include "type/value_factory.h"
 
 namespace bustub {
+namespace {
+
+void ReserveIndexHeaderPage(BufferPoolManager *bpm) {
+  page_id_t page_id;
+  if (bpm->NewPage(&page_id) == nullptr) {
+    throw Exception(ExceptionType::OUT_OF_MEMORY, "could not allocate the index header page");
+  }
+  assert(page_id == HEADER_PAGE_ID);
+  bpm->UnpinPage(page_id, true);
+}
+
+}  // namespace
 
 auto BustubInstance::MakeExecutorContext(Transaction *txn) -> std::unique_ptr<ExecutorContext> {
   return std::make_unique<ExecutorContext>(txn, catalog_, buffer_pool_manager_, txn_manager_, lock_manager_);
@@ -54,6 +67,7 @@ BustubInstance::BustubInstance(const std::string &db_file_name) {
   // buffer pool size specified in `config.h`.
   try {
     buffer_pool_manager_ = new BufferPoolManagerInstance(128, disk_manager_, LRUK_REPLACER_K, log_manager_);
+    ReserveIndexHeaderPage(buffer_pool_manager_);
   } catch (NotImplementedException &e) {
     std::cerr << "BufferPoolManager is not implemented, only mock tables are supported." << std::endl;
     buffer_pool_manager_ = nullptr;
@@ -86,6 +100,7 @@ BustubInstance::BustubInstance() {
   // buffer pool size specified in `config.h`.
   try {
     buffer_pool_manager_ = new BufferPoolManagerInstance(128, disk_manager_, LRUK_REPLACER_K, log_manager_);
+    ReserveIndexHeaderPage(buffer_pool_manager_);
   } catch (NotImplementedException &e) {
     std::cerr << "BufferPoolManager is not implemented, only mock tables are supported." << std::endl;
     buffer_pool_manager_ = nullptr;

@@ -1,7 +1,7 @@
 
 # SQL 数据库实验
 
-基于 CMU BusTub 的数据库实验源码，包含当前完成的实验一（Project 1）实现。
+基于 CMU BusTub 的数据库实验源码，包含实验一（缓冲池管理）和实验二（B+ 树索引）。
 
 ## 一、实验内容
 
@@ -152,6 +152,19 @@ cmake --build build --target check-clang-tidy-p1
 
 ## 六、完成情况
 
-目前已完成 BusTub Project 1 的三个核心模块，实现代码已通过 29 项单元测试。
+已完成 BusTub Project 1 和 Project 2。在 WSL2 / Ubuntu 22.04、Clang 14 和 Debug + AddressSanitizer 环境下，Project 1 的 29 项回归测试与 Project 2 的 16 项测试均通过。
 
-其他实验尚未在本次工作中完成或验证。
+## 七、实验二 B+ 树索引
+
+- 通过 Project 1 的缓冲池管理器分配和获取内部页、叶子页，根页变化写入索引头页。
+- 支持唯一键的插入、点查和删除。插入时分裂满页，删除后借位或合并，并在需要时收缩根。
+- `Begin(key)` 从首个大于等于给定键的条目开始扫描。扫描按键递增，并通过叶子页链接跨页。
+- 点查和写入采用逐页闩锁。写入在安全节点释放祖先闩锁，扫描跨页遇到争用时释放当前闩锁后重新定位。
+
+在 WSL2 / Ubuntu 22.04 上执行以下命令构建并运行实验二测试。脚本包含顺序与规模测试、默认跳过的删除用例、并发读写与扫描测试以及并发争用基准。
+
+```bash
+bash ./p2_test.sh
+cmake --build build --target check-clang-tidy-p2
+cmake --build build --target submit-p2
+```

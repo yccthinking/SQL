@@ -10,7 +10,7 @@
 //===----------------------------------------------------------------------===//
 #pragma once
 
-#include <queue>
+#include <shared_mutex>
 #include <string>
 #include <vector>
 
@@ -40,7 +40,7 @@ class BPlusTree {
 
  public:
   explicit BPlusTree(std::string name, BufferPoolManager *buffer_pool_manager, const KeyComparator &comparator,
-                     int leaf_max_size = LEAF_PAGE_SIZE, int internal_max_size = INTERNAL_PAGE_SIZE);
+                     int leaf_max_size = LEAF_PAGE_SIZE, int internal_max_size = InternalPage::Capacity());
 
   // Returns true if this B+ tree has no keys and values.
   auto IsEmpty() const -> bool;
@@ -75,7 +75,19 @@ class BPlusTree {
   void RemoveFromFile(const std::string &file_name, Transaction *transaction = nullptr);
 
  private:
-  void UpdateRootPageId(int insert_record = 0);
+  friend class IndexIterator<KeyType, ValueType, KeyComparator>;
+  class WriteContext;
+  enum class Operation { INSERT, REMOVE };
+
+  auto FindLeafForRead(const KeyType *key) -> Page *;
+  auto FindLeafForWrite(const KeyType &key, Operation operation, WriteContext *context) -> Page *;
+  auto ScanFrom(const KeyType *key, bool exclusive) -> INDEXITERATOR_TYPE;
+  void UpdateRootPageId(Page *header, page_id_t root_id);
+  void SetParent(page_id_t child_id, page_id_t parent_id, const WriteContext &context, Page *new_child = nullptr);
+  void RebalanceLeaf(LeafPage *left, LeafPage *right, InternalPage *parent, int right_index, bool borrow,
+                     bool target_is_left);
+  void RebalanceInternal(InternalPage *left, InternalPage *right, InternalPage *parent, int right_index, bool borrow,
+                         bool target_is_left, const WriteContext &context);
 
   /* Debug Routines for FREE!! */
   void ToGraph(BPlusTreePage *page, BufferPoolManager *bpm, std::ofstream &out) const;
@@ -85,6 +97,7 @@ class BPlusTree {
   // member variable
   std::string index_name_;
   page_id_t root_page_id_;
+  mutable std::shared_mutex root_latch_;
   BufferPoolManager *buffer_pool_manager_;
   KeyComparator comparator_;
   int leaf_max_size_;

@@ -13,6 +13,10 @@
  * For range scan of b+ tree
  */
 #pragma once
+#include <cstddef>
+#include <memory>
+#include <vector>
+
 #include "storage/page/b_plus_tree_leaf_page.h"
 
 namespace bustub {
@@ -20,9 +24,11 @@ namespace bustub {
 #define INDEXITERATOR_TYPE IndexIterator<KeyType, ValueType, KeyComparator>
 
 INDEX_TEMPLATE_ARGUMENTS
+class BPlusTree;
+
+INDEX_TEMPLATE_ARGUMENTS
 class IndexIterator {
  public:
-  // you may define your own constructor based on your member variables
   IndexIterator();
   ~IndexIterator();  // NOLINT
 
@@ -32,12 +38,19 @@ class IndexIterator {
 
   auto operator++() -> IndexIterator &;
 
-  auto operator==(const IndexIterator &itr) const -> bool { throw std::runtime_error("unimplemented"); }
+  auto operator==(const IndexIterator &itr) const -> bool;
 
-  auto operator!=(const IndexIterator &itr) const -> bool { throw std::runtime_error("unimplemented"); }
+  auto operator!=(const IndexIterator &itr) const -> bool;
 
  private:
-  // add your own private member variables here
+  using Tree = BPlusTree<KeyType, ValueType, KeyComparator>;
+  friend Tree;
+
+  IndexIterator(Tree *tree, std::vector<MappingType> entries);
+
+  Tree *tree_{nullptr};
+  std::shared_ptr<const std::vector<MappingType>> entries_;
+  std::size_t position_{0};
 };
 
 }  // namespace bustub
