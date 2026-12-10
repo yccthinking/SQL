@@ -84,7 +84,7 @@ void LRUKReplacer::RecordAccess(frame_id_t frame_id) {
   std::scoped_lock<std::mutex> lock(latch_);
 
   BUSTUB_ASSERT(frame_id >= 0 && static_cast<size_t>(frame_id) < replacer_size_, "Invalid frame id");
-  
+
   // 记录每次页面访问的时间戳，用于计算后向 K 距离
   auto &frame = frames_[frame_id];
   frame.history_.push_back(current_timestamp_++);
