@@ -71,11 +71,6 @@
 
 ![静态代码检查运行输出](docs/screenshots/check-clang-tidy-p2.png)
 
-#### 源码打包
-
-`submit-p2` 生成 `project2-submission.zip`，包含 18 个源码文件。
-
-![源码打包运行输出](docs/screenshots/submit-p2.png)
 
 ## 三、构建与测试
 
