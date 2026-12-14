@@ -3,6 +3,8 @@
 
 基于 CMU BusTub 的数据库实验源码，包含实验一（缓冲池管理）和实验二（B+ 树索引）。
 
+**本机实测 45/45 项通过**，其中实验一 29 项、实验二 16 项。以下图片展示 2026 年 12 月 14 日在 WSL2 / Ubuntu 22.04.5 下的运行输出。
+
 ## 一、实验内容
 
 本实验主要完成数据库缓冲池管理相关的三个核心模块：
@@ -13,57 +15,73 @@
 
 三个模块共同构成数据库缓冲池管理的基础。
 
-## 二、实验测试结果
+## 二、实验一与实验二运行结果
 
-### 2.1 测试环境
+测试使用 Clang 14、CMake 3.22.1、C++17 和 GoogleTest，构建模式为 Debug + AddressSanitizer。
 
-- 操作系统：Windows + WSL2 / Ubuntu 22.04
-- 编译器：Clang 14
-- 构建工具：CMake
-- 编程语言：C++17
-- 测试框架：GoogleTest
-- 构建模式：Debug + AddressSanitizer
+### 2.1 实验一 · 缓冲池管理（29/29）
 
-### 2.2 功能测试结果
+#### 可扩展哈希表（12/12）
 
-对三个核心模块分别运行单元测试，结果如下：
+![可扩展哈希表（12/12）运行输出](docs/screenshots/extendible_hash_table.png)
 
-| 测试模块 | 测试数量 | 通过数量 | 结果 |
-|---|---:|---:|---|
-| Extendible Hash Table | 12 | 12 | PASS |
-| LRU-K Replacer | 4 | 4 | PASS |
-| Buffer Pool Manager | 13 | 13 | PASS |
-| **合计** | **29** | **29** | **全部通过** |
+#### LRU-K 页面替换器（4/4）
 
-测试结果：29 项测试全部通过，未发现失败用例。
+![LRU-K 页面替换器（4/4）运行输出](docs/screenshots/lru_k_replacer.png)
 
-测试覆盖哈希表插入、查询、删除、桶分裂、页面替换、缓冲池操作、并发访问及综合测试场景。
+#### 缓冲池管理器（13/13）
 
-### 2.3 实际运行截图
+![缓冲池管理器（13/13）运行输出](docs/screenshots/buffer_pool_manager_instance.png)
 
-**（1）可扩展哈希表测试**
+### 2.2 实验二 · B+ 树索引（16/16）
 
-共执行 12 项测试，全部通过。
+#### 插入、点查与重插（3/3）
 
-![Extendible Hash Table 测试结果](docs/screenshots/hash_test.png)
+插入测试将 9,999 个键打乱后插入，逐个查询，全部删除后再次插入并核对 RID。
 
-**（2）LRU-K 页面替换器测试**
+![插入、点查与重插（3/3）运行输出](docs/screenshots/b_plus_tree_insert.png)
 
-共执行 4 项测试，全部通过。
+#### 顺序扩容、跨页扫描与异常恢复（5/5）
 
-![LRU-K Replacer 测试结果](docs/screenshots/lruk_test.png)
+规模测试中的 `FailedSplitCanBeRetried` 主动耗尽可用缓冲帧。日志中的 `Out of Memory` 是预期异常，测试确认根页未变，释放缓冲帧后重试成功。
 
-**（3）缓冲池管理器测试**
+![顺序扩容、跨页扫描与异常恢复（5/5）运行输出](docs/screenshots/b_plus_tree_sequential_scale.png)
 
-共执行 13 项测试，全部通过。
+#### 删除与合并（2/2）
 
-![Buffer Pool Manager 测试结果](docs/screenshots/buffer_test.png)
+两项删除用例默认禁用，本次按 `p2_test.sh` 的要求显式启用，均已通过。
+
+![删除与合并（2/2）运行输出](docs/screenshots/b_plus_tree_delete.png)
+
+#### 并发插入、删除与混合操作（5/5）
+
+![并发插入、删除与混合操作（5/5）运行输出](docs/screenshots/b_plus_tree_concurrent.png)
+
+#### 并发争用基准（1/1）
+
+争用基准只执行第一项，输出中标为禁用的第二项不计入总数。争用基准两轮普通访问用时分别为 4478、4423 ms，加全局锁后分别为 1339、1322 ms。普通访问总耗时为加全局锁的 3.34498 倍。该比值只反映本机本次运行。
+
+![并发争用基准（1/1）运行输出](docs/screenshots/b_plus_tree_contention.png)
+
+### 2.3 实验二 · 静态检查与打包
+
+#### 静态代码检查
+
+`check-clang-tidy-p2` 检查通过。
+
+![静态代码检查运行输出](docs/screenshots/check-clang-tidy-p2.png)
+
+#### 源码打包
+
+`submit-p2` 生成 `project2-submission.zip`，包含 18 个源码文件。
+
+![源码打包运行输出](docs/screenshots/submit-p2.png)
 
 ## 三、构建与测试
 
 ### 3.1 环境依赖
 
-当前开发环境为 WSL2 / Ubuntu 22.04，使用 Clang 14、CMake 和 Python 3。
+原开发环境为 WSL2 / Ubuntu 22.04，使用 Clang 14、CMake 和 Python 3。
 
 首次运行需安装项目依赖，可参考：
 
@@ -152,7 +170,7 @@ cmake --build build --target check-clang-tidy-p1
 
 ## 六、完成情况
 
-已完成 BusTub Project 1 和 Project 2。在 WSL2 / Ubuntu 22.04、Clang 14 和 Debug + AddressSanitizer 环境下，Project 1 的 29 项回归测试与 Project 2 的 16 项测试均通过。
+仓库原记录显示，BusTub Project 1 和 Project 2 已完成。在 WSL2 / Ubuntu 22.04、Clang 14 和 Debug + AddressSanitizer 环境下，Project 1 的 29 项回归测试与 Project 2 的 16 项测试均通过。
 
 ## 七、实验二 B+ 树索引
 
@@ -168,3 +186,5 @@ bash ./p2_test.sh
 cmake --build build --target check-clang-tidy-p2
 cmake --build build --target submit-p2
 ```
+
+在 Windows 下双击 `run_wsl.cmd` 可重新构建并运行两组测试。复测输出保存在 `docs/results-rerun/`，本次原始记录保存在 `docs/results-wsl/`。
