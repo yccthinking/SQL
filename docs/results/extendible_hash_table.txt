@@ -1,0 +1,33 @@
+Running main() from gmock_main.cc
+[==========] Running 12 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 12 tests from ExtendibleHashTableTest
+[ RUN      ] ExtendibleHashTableTest.InsertSplit
+[       OK ] ExtendibleHashTableTest.InsertSplit (0 ms)
+[ RUN      ] ExtendibleHashTableTest.InsertMultipleSplit
+[       OK ] ExtendibleHashTableTest.InsertMultipleSplit (0 ms)
+[ RUN      ] ExtendibleHashTableTest.ConcurrentInsertFind
+[       OK ] ExtendibleHashTableTest.ConcurrentInsertFind (24 ms)
+[ RUN      ] ExtendibleHashTableTest.ConcurrentRemoveInsert
+[       OK ] ExtendibleHashTableTest.ConcurrentRemoveInsert (29 ms)
+[ RUN      ] ExtendibleHashTableTest.InitiallyEmpty
+[       OK ] ExtendibleHashTableTest.InitiallyEmpty (0 ms)
+[ RUN      ] ExtendibleHashTableTest.InsertAndFind
+[       OK ] ExtendibleHashTableTest.InsertAndFind (0 ms)
+[ RUN      ] ExtendibleHashTableTest.GlobalDepth
+[       OK ] ExtendibleHashTableTest.GlobalDepth (0 ms)
+[ RUN      ] ExtendibleHashTableTest.LocalDepth
+[       OK ] ExtendibleHashTableTest.LocalDepth (0 ms)
+[ RUN      ] ExtendibleHashTableTest.InsertAndReplace
+[       OK ] ExtendibleHashTableTest.InsertAndReplace (0 ms)
+[ RUN      ] ExtendibleHashTableTest.Remove
+[       OK ] ExtendibleHashTableTest.Remove (0 ms)
+[ RUN      ] ExtendibleHashTableTest.GetNumBuckets
+[       OK ] ExtendibleHashTableTest.GetNumBuckets (0 ms)
+[ RUN      ] ExtendibleHashTableTest.IntegratedTest
+[       OK ] ExtendibleHashTableTest.IntegratedTest (4 ms)
+[----------] 12 tests from ExtendibleHashTableTest (59 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 1 test suite ran. (59 ms total)
+[  PASSED  ] 12 tests.

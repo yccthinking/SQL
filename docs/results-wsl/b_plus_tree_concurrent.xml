@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="0" disabled="0" errors="0" time="0.213" timestamp="2026-12-14T17:20:32.345" name="AllTests">
+  <testsuite name="BPlusTreeConcurrentTest" tests="5" failures="0" disabled="0" skipped="0" errors="0" time="0.213" timestamp="2026-12-14T17:20:32.345">
+    <testcase name="InsertTest1" file="/tmp/sql-build.Kc1qA7Yo/test/storage/b_plus_tree_concurrent_test.cpp" line="103" status="run" result="completed" time="0.185" timestamp="2026-12-14T17:20:32.345" classname="BPlusTreeConcurrentTest" />
+    <testcase name="InsertTest2" file="/tmp/sql-build.Kc1qA7Yo/test/storage/b_plus_tree_concurrent_test.cpp" line="155" status="run" result="completed" time="0.023" timestamp="2026-12-14T17:20:32.531" classname="BPlusTreeConcurrentTest" />
+    <testcase name="DeleteTest1" file="/tmp/sql-build.Kc1qA7Yo/test/storage/b_plus_tree_concurrent_test.cpp" line="206" status="run" result="completed" time="0.001" timestamp="2026-12-14T17:20:32.554" classname="BPlusTreeConcurrentTest" />
+    <testcase name="DeleteTest2" file="/tmp/sql-build.Kc1qA7Yo/test/storage/b_plus_tree_concurrent_test.cpp" line="248" status="run" result="completed" time="0.001" timestamp="2026-12-14T17:20:32.556" classname="BPlusTreeConcurrentTest" />
+    <testcase name="MixTest" file="/tmp/sql-build.Kc1qA7Yo/test/storage/b_plus_tree_concurrent_test.cpp" line="291" status="run" result="completed" time="0.001" timestamp="2026-12-14T17:20:32.557" classname="BPlusTreeConcurrentTest" />
+  </testsuite>
+</testsuites>

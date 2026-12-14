@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="0" disabled="0" errors="0" time="0.059" timestamp="2026-12-14T17:12:41.433" name="AllTests">
+  <testsuite name="ExtendibleHashTableTest" tests="12" failures="0" disabled="0" skipped="0" errors="0" time="0.059" timestamp="2026-12-14T17:12:41.433">
+    <testcase name="InsertSplit" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="84" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.433" classname="ExtendibleHashTableTest" />
+    <testcase name="InsertMultipleSplit" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="151" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.433" classname="ExtendibleHashTableTest" />
+    <testcase name="ConcurrentInsertFind" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="182" status="run" result="completed" time="0.024" timestamp="2026-12-14T17:12:41.433" classname="ExtendibleHashTableTest" />
+    <testcase name="ConcurrentRemoveInsert" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="219" status="run" result="completed" time="0.029" timestamp="2026-12-14T17:12:41.457" classname="ExtendibleHashTableTest" />
+    <testcase name="InitiallyEmpty" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="259" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.487" classname="ExtendibleHashTableTest" />
+    <testcase name="InsertAndFind" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="271" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.487" classname="ExtendibleHashTableTest" />
+    <testcase name="GlobalDepth" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="333" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.487" classname="ExtendibleHashTableTest" />
+    <testcase name="LocalDepth" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="377" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.487" classname="ExtendibleHashTableTest" />
+    <testcase name="InsertAndReplace" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="449" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.488" classname="ExtendibleHashTableTest" />
+    <testcase name="Remove" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="520" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.488" classname="ExtendibleHashTableTest" />
+    <testcase name="GetNumBuckets" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="650" status="run" result="completed" time="0" timestamp="2026-12-14T17:12:41.488" classname="ExtendibleHashTableTest" />
+    <testcase name="IntegratedTest" file="/cygdrive/d/work/SQL-main/test/container/hash/extendible_hash_table_test.cpp" line="696" status="run" result="completed" time="0.004" timestamp="2026-12-14T17:12:41.488" classname="ExtendibleHashTableTest" />
+  </testsuite>
+</testsuites>

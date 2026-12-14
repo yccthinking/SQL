@@ -1,0 +1,15 @@
+Running main() from gmock_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from BPlusTreeConcurrentTestC1
+[ RUN      ] BPlusTreeConcurrentTestC1.InsertTest1
+[       OK ] BPlusTreeConcurrentTestC1.InsertTest1 (2 ms)
+[ RUN      ] BPlusTreeConcurrentTestC1.InsertTest2
+[       OK ] BPlusTreeConcurrentTestC1.InsertTest2 (1 ms)
+[ RUN      ] BPlusTreeConcurrentTestC1.ScaleTestC1
+[       OK ] BPlusTreeConcurrentTestC1.ScaleTestC1 (4279 ms)
+[----------] 3 tests from BPlusTreeConcurrentTestC1 (4283 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (4283 ms total)
+[  PASSED  ] 3 tests.

@@ -1,0 +1,28 @@
+Running main() from gmock_main.cc
+[==========] Running 5 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from BPlusTreeScaleTest
+[ RUN      ] BPlusTreeScaleTest.SequentialGrowthAndRandomShrink
+[       OK ] BPlusTreeScaleTest.SequentialGrowthAndRandomShrink (198 ms)
+[ RUN      ] BPlusTreeScaleTest.LowerBoundAcrossLeaves
+[       OK ] BPlusTreeScaleTest.LowerBoundAcrossLeaves (0 ms)
+[ RUN      ] BPlusTreeScaleTest.WritersAndScannerDuringSplitsAndMerges
+[       OK ] BPlusTreeScaleTest.WritersAndScannerDuringSplitsAndMerges (74 ms)
+[----------] 3 tests from BPlusTreeScaleTest (273 ms total)
+
+[----------] 1 test from BPlusTreeAllocationTest
+[ RUN      ] BPlusTreeAllocationTest.FailedSplitCanBeRetried
+
+Exception Type :: Out of Memory
+Message :: B+ tree could not allocate a page from the buffer pool
+[       OK ] BPlusTreeAllocationTest.FailedSplitCanBeRetried (3 ms)
+[----------] 1 test from BPlusTreeAllocationTest (3 ms total)
+
+[----------] 1 test from BPlusTreeCatalogTest
+[ RUN      ] BPlusTreeCatalogTest.IndexMetadataDoesNotOverwriteTablePage
+[       OK ] BPlusTreeCatalogTest.IndexMetadataDoesNotOverwriteTablePage (55 ms)
+[----------] 1 test from BPlusTreeCatalogTest (55 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 3 test suites ran. (332 ms total)
+[  PASSED  ] 5 tests.

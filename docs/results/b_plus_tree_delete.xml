@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="0" disabled="2" errors="0" time="0.004" timestamp="2026-12-14T17:12:53.411" name="AllTests">
+  <testsuite name="BPlusTreeTests" tests="2" failures="0" disabled="2" skipped="0" errors="0" time="0.004" timestamp="2026-12-14T17:12:53.411">
+    <testcase name="DISABLED_DeleteTest1" file="/cygdrive/d/work/SQL-main/test/storage/b_plus_tree_delete_test.cpp" line="23" status="run" result="completed" time="0.002" timestamp="2026-12-14T17:12:53.411" classname="BPlusTreeTests" />
+    <testcase name="DISABLED_DeleteTest2" file="/cygdrive/d/work/SQL-main/test/storage/b_plus_tree_delete_test.cpp" line="95" status="run" result="completed" time="0.001" timestamp="2026-12-14T17:12:53.414" classname="BPlusTreeTests" />
+  </testsuite>
+</testsuites>

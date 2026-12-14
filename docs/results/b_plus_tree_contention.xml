@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="0" disabled="1" errors="0" time="7.22" timestamp="2026-12-14T17:12:53.637" name="AllTests">
+  <testsuite name="BPlusTreeTest" tests="2" failures="0" disabled="1" skipped="0" errors="0" time="7.22" timestamp="2026-12-14T17:12:53.637">
+    <testcase name="BPlusTreeContentionBenchmark" file="/cygdrive/d/work/SQL-main/test/storage/b_plus_tree_contention_test.cpp" line="77" status="run" result="completed" time="7.22" timestamp="2026-12-14T17:12:53.637" classname="BPlusTreeTest" />
+    <testcase name="DISABLED_BPlusTreeContentionBenchmark2" file="/cygdrive/d/work/SQL-main/test/storage/b_plus_tree_contention_test.cpp" line="118" status="notrun" result="suppressed" time="0" timestamp="1970-01-01T08:00:00.000" classname="BPlusTreeTest" />
+  </testsuite>
+</testsuites>
